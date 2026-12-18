@@ -25,9 +25,10 @@ private theorem raickwadeAdjugateDiagonal {V : Type*} [Fintype V] [DecidableEq V
     exact congrFun (Matrix.updateRow_ne (M := A) (b := Pi.single i 1) j.property) (k : V)
   calc
     A.adjugate i i = B.det := Matrix.adjugate_apply A i i
-    _ = _ := by
-      rw [Matrix.twoBlockTriangular_det' B (fun j => j = i) hRow,
-        hSingle, hRemaining, one_mul]
+    _ = (B.toSquareBlockProp (fun j => j = i)).det *
+        (B.toSquareBlockProp (fun j => j ≠ i)).det :=
+      Matrix.twoBlockTriangular_det' B (fun j => j = i) hRow
+    _ = _ := by rw [hSingle, hRemaining, one_mul]
 
 private theorem raickwadeInverseDiagonal_iff {V : Type*} [Fintype V] [DecidableEq V]
     (A : Matrix V V ℝ) (hDet : A.det ≠ 0) (i : V) :
