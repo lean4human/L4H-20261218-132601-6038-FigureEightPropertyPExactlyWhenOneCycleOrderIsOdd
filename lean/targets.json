@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a27c3a3ffd25e1fbad782d95bc475a5c4bf80ceca5a5ca3b00890c3982a3a854",
-      "source": {
-        "revision": "fd172e885ce32053dd9d94a52e7e349c6a2668e3",
-        "path": "README.md",
-        "sha256": "cd1b5058cee864976788bf12b40df2f03123e6c2a789dfc3e14bcb702c7d1a51",
-        "authors": [
-          "Pavankumar Raickwade"
-        ],
-        "locator": "Problem 4.9, PDF page 12. Definition 1.1, PDF page 2. Section 4.2 and Figure 13, PDF page 11.",
-        "prior_credit": "Pavankumar Raickwade posed Problem 4.9. Trureturing supplied a Lean proof of the full parity classification."
-      },
       "reading": {
         "en": {
           "statement": "For every pair of cycle orders $p,q\\in\\mathbb{N}$ with $p,q\\ge 3$, the figure-eight graph $\\infty(p,q)$ has property (P) if and only if at least one of the two cycle orders is odd, that is, $\\bigl(p\\equiv 1\\pmod{2}\\bigr)\\lor\\bigl(q\\equiv 1\\pmod{2}\\bigr)$.",
@@ -35,7 +23,43 @@
           "title": "八字形图的性质 P",
           "value": "这一分类完整判定两个圈仅在一个顶点相交时，哪些圈的阶数组合能使图具有定义所要求的实对称矩阵。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At order three each remaining path has two vertices and closes through the common vertex to make a triangle. The central deletion is included. Both odd orders are allowed, and both even orders fail the criterion.\n\n阶数为三时，剩余路有两个顶点，经公共顶点闭合成三角形。删去公共顶点的情况也在条件内。两圈均为奇数时满足判据，两圈均为偶数时判据不成立。",
+        "correspondence": {
+          "conclusion": "The graph admits the specified matrix if and only if at least one cycle order is odd. The two directions and inclusive disjunction agree across English, Chinese and Lean.\n\n当且仅当至少一个圈的阶数为奇数时，该图存在所需矩阵。英文、中文和 Lean 的两个方向及相容析取一致。",
+          "correspondence": "The README and Target.lean match the bytes at the review source commit, and Target.lean has the review context's SHA-256 digest. The corrected administration record agrees with both frozen titles, statements, assumptions, source descriptions and the Lean file. KaTeX 0.19.1 generated HTML and MathML for four statement formulas and fourteen assumption formulas per locale. The formula strings and their order match in both languages. The pinned theorem has the same graph and hypotheses. Its inverse diagonal formulation is equivalent by the cofactor formula and the nonzero determinant. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Cactus/RaickwadeFigureEight.lean#L446-L450 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Cactus/RaickwadeFigureEight.lean#L975-L992\n\n冻结 README 和 Target.lean 与评审指定提交的文件字节一致，Target.lean 的 SHA-256 摘要与评审坐标一致。校正后的管理记录与双语题名、题面、假设、来源说明及 Lean 文件一致。KaTeX 0.19.1 为每种语言的四处题面公式和十四处假设公式生成了 HTML 和 MathML。两种语言的公式原串与顺序完全相同。固定版本中的定理使用等价的图和相同的假设。由余子式公式及行列式非零可得逆矩阵的对角元条件与原条件等价。",
+          "definitions": "Lean uses one common vertex, two disjoint finite paths and edges from the common vertex to both endpoints of each path. One real symmetric matrix has exactly the required support at distinct vertices and a nonzero determinant. For each vertex, the same subtype inclusion on both axes deletes its row and column, and the resulting determinant vanishes.\n\nLean 使用一个公共顶点和两条互不相交的有限路，公共顶点连接到每条路的两个端点。同一个实对称矩阵在相异顶点处具有精确的支撑，且行列式非零。对每个顶点，在两条矩阵轴上使用同一个子类型嵌入，删去该顶点的行和列，所得行列式为零。",
+          "hypotheses": "The two cycle orders are independent natural numbers, each at least three. The two paths therefore have at least two distinct vertices each.\n\n两个圈的阶数分别取自然数，均至少为三。因此每条路至少有两个不同的顶点。",
+          "reviewer": "site-review-CmZVfXxUytVKxNWjVJojL17unh2Ggn3jbGR1sUV7MY0",
+          "scope": "Problem 4.9 is an open question in arXiv v1. The frozen statement expresses the complete classification proved by Trureturing in the pinned theorem. The administrative record gives the paper the open-as-of role and the theorem the prior-solution role in both locales. https://arxiv.org/pdf/2612.24884v1#page=12 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Cactus/RaickwadeFigureEight.lean#L975-L992\n\nProblem 5.5 is a separate open question on PDF page 14. It ranges over graphs admitting a perturbation edge, an invertible graph-supported matrix and a nonzero real parameter for which the displayed inverse-entry conditions hold. This review establishes the content and credit of the figure-eight classification. https://arxiv.org/pdf/2612.24884v1#page=14\n\n问题 4.9 是 arXiv 第一版中的开放问题。冻结题面陈述 Trureturing 在固定定理中证明的完整分类。管理记录在两种语言中标明原文的开放问题和已有的形式化解答。\n\n问题 5.5 是 PDF 第 14 页的独立开放问题，要求刻画存在摄动边、图支撑的可逆矩阵及非零实参数并满足给定逆矩阵元素条件的图。 https://arxiv.org/pdf/2612.24884v1#page=14",
+          "source_statement": "Problem 4.9 on PDF page 12 asks for a necessary and sufficient condition on two cycle orders of at least three. Section 4.2 item (ii) and Figure 13 define the one-vertex identification. Definition 1.1 specifies the matrix witness, using the matrix family defined on PDF page 1. https://arxiv.org/pdf/2612.24884v1#page=12 https://arxiv.org/pdf/2612.24884v1#page=11 https://arxiv.org/pdf/2612.24884v1#page=2 https://arxiv.org/pdf/2612.24884v1#page=1\n\nPDF 第 12 页的问题 4.9 要求给出两个圈的阶数均至少为三时的充要条件。第 4.2 节第（二）项和图 13 给出单顶点识别的构造。定义 1.1 使用 PDF 第 1 页定义的矩阵族来规定所需矩阵。"
+        },
+        "dependencies": "The target imports Mathlib for paths, finite indices and real matrices. The pinned classification and its witness definitions were checked by reading the source. Lean elaboration and kernel verification belong to the registered source and proof CI. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Cactus/RaickwadeFigureEight.lean#L854-L872 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Cactus/RaickwadeFigureEight.lean#L975-L992\n\n目标导入 Mathlib，使用路径图、有限指标和实矩阵。本次通过阅读固定源码核对分类定理及其矩阵见证的定义。Lean 展开和内核验证由登记的来源与证明持续集成执行。",
+        "domains": "Cycle orders are natural numbers. Matrix indices are the finite glued vertex set and each one-vertex complement. Matrix entries and determinants are real.\n\n圈的阶数为自然数。矩阵指标取有限的粘合图顶点集及其逐顶点补集。矩阵元素及行列式均为实数。",
+        "evidence": {
+          "audit_sha256": "7a2b2dbfa13dbad6ecaaaa4cbaeec35df9eed136e98cfe57b55ee28a5b705583",
+          "owner_pull_request": 1,
+          "proposal_sha256": "992c13892e15fc0103b86b68b69fb36ce36594624fbaf31eae24d50f5f6fd9ab"
+        },
+        "nonvacuity": "Both lower bounds hold for the pair of triangles. List the common vertex first, then the two vertices of each path. Take entries equal to one on edges, zero on other off-diagonal positions, and diagonal entries in order one, zero, zero, minus one, minus one. Its determinant is minus four and its five vertex-deleted determinants are all zero, as verified by cofactor expansion. Orders four and four also satisfy the lower bounds and fall on the impossible side of the proved criterion.\n\n两个三角形满足阶数下界。将公共顶点排在首位，再依次列出两条路各自的两个顶点。边对应的元素取一，其余非对角元取零，对角元依次为一、零、零、负一、负一。按余子式展开核对，矩阵行列式为负四，删去任一顶点所得的五个行列式均为零。阶数同为四也满足下界，由已证判据可知此时不存在所需矩阵。",
+        "preparer": "site-publication-fd172e885ce32053dd9d94a52e7e349c6a2668e3",
+        "reviewer": "site-review-CmZVfXxUytVKxNWjVJojL17unh2Ggn3jbGR1sUV7MY0",
+        "source_sha256": "cd1b5058cee864976788bf12b40df2f03123e6c2a789dfc3e14bcb702c7d1a51",
+        "target_digest": "a27c3a3ffd25e1fbad782d95bc475a5c4bf80ceca5a5ca3b00890c3982a3a854"
+      },
+      "source": {
+        "authors": [
+          "Pavankumar Raickwade"
+        ],
+        "locator": "Problem 4.9, PDF page 12. Definition 1.1, PDF page 2. Section 4.2 and Figure 13, PDF page 11.",
+        "path": "README.md",
+        "prior_credit": "Pavankumar Raickwade posed Problem 4.9. Trureturing supplied a Lean proof of the full parity classification.",
+        "revision": "fd172e885ce32053dd9d94a52e7e349c6a2668e3",
+        "sha256": "cd1b5058cee864976788bf12b40df2f03123e6c2a789dfc3e14bcb702c7d1a51"
+      },
+      "state": "ready",
+      "target_digest": "a27c3a3ffd25e1fbad782d95bc475a5c4bf80ceca5a5ca3b00890c3982a3a854"
     }
   }
 }
