@@ -7,6 +7,7 @@ private theorem raickwadeAdjugateDiagonal {V : Type*} [Fintype V] [DecidableEq V
     A.adjugate i i =
       (A.submatrix (Subtype.val : { j // j ≠ i } → V) Subtype.val).det := by
   let B := A.updateRow i (Pi.single i 1)
+  letI : Fintype {j : V // j = i} := Subtype.fintype (fun j : V => j = i)
   have hRow : ∀ j, j = i → ∀ k, k ≠ i → B j k = 0 := by
     intro j hj k hk
     subst j
