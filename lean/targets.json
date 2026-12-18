@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "a27c3a3ffd25e1fbad782d95bc475a5c4bf80ceca5a5ca3b00890c3982a3a854",
       "source": {
-        "revision": "02495e0328956facaf35af58d0c1e6273cf56d70",
+        "revision": "fd172e885ce32053dd9d94a52e7e349c6a2668e3",
         "path": "README.md",
-        "sha256": "97c9cdaf740db9bb5973c63e9ceef0c8e1a275076095ef7a863f5556b25bcfc8",
+        "sha256": "cd1b5058cee864976788bf12b40df2f03123e6c2a789dfc3e14bcb702c7d1a51",
         "authors": [
           "Pavankumar Raickwade"
         ],
