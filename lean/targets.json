@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-132601-6038-FigureEightPropertyPExactlyWhenOneCycleOrderIsOdd",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a27c3a3ffd25e1fbad782d95bc475a5c4bf80ceca5a5ca3b00890c3982a3a854",
+      "source": {
+        "revision": "02495e0328956facaf35af58d0c1e6273cf56d70",
+        "path": "README.md",
+        "sha256": "97c9cdaf740db9bb5973c63e9ceef0c8e1a275076095ef7a863f5556b25bcfc8",
+        "authors": [
+          "Pavankumar Raickwade"
+        ],
+        "locator": "Problem 4.9, PDF page 12. Definition 1.1, PDF page 2. Section 4.2 and Figure 13, PDF page 11.",
+        "prior_credit": "Pavankumar Raickwade posed Problem 4.9. Trureturing supplied a Lean proof of the full parity classification."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every pair of cycle orders $p,q\\in\\mathbb{N}$ with $p,q\\ge 3$, the figure-eight graph $\\infty(p,q)$ has property (P) if and only if at least one of the two cycle orders is odd, that is, $\\bigl(p\\equiv 1\\pmod{2}\\bigr)\\lor\\bigl(q\\equiv 1\\pmod{2}\\bigr)$.",
+          "title": "Property P for Figure-Eight Graphs",
+          "value": "The classification decides exactly which pairs of cycle orders admit the required symmetric matrix when the cycles meet at a single vertex."
+        },
+        "zh": {
+          "statement": "任取 $p,q\\in\\mathbb{N}$，满足 $p,q\\ge 3$。八字形图 $\\infty(p,q)$ 具有性质（P），当且仅当两个圈的阶数至少有一个为奇数，即 $\\bigl(p\\equiv 1\\pmod{2}\\bigr)\\lor\\bigl(q\\equiv 1\\pmod{2}\\bigr)$。",
+          "title": "八字形图的性质 P",
+          "value": "这一分类完整判定两个圈仅在一个顶点相交时，哪些圈的阶数组合能使图具有定义所要求的实对称矩阵。"
+        }
+      }
+    }
+  }
 }
